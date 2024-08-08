@@ -25,7 +25,7 @@ test:
   variables:
     CONFIGURATION: "Debug"
     COVERAGE_FLAG: "XPlat Code Coverage"
-    REPORTGENERATOR_REPORTS: "FundProcess.Performance.Tests/TestResults/**/coverage.cobertura.xml"
+    REPORTGENERATOR_REPORTS: "FundProcess.Performance.Tests/TestResults/**/*.xml;FundProcess.Api.Tests/TestResults/**/*.xml"
     COVERAGE_REPORT_DIR: "coverage-report"
   before_script:
     - mkdir $COVERAGE_REPORT_DIR
