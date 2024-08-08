@@ -1,0 +1,51 @@
+# .NET build outputs
+bin/
+obj/
+out/
+
+# VS Code directories
+.vscode/
+
+# Rider directories
+.idea/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Dotnet test results and coverage reports
+TestResults/
+coverage-report/
+*.coverage
+*.coveragexml
+*.cobertura.xml
+*.opencover.xml
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+
+# Code coverage files
+coverage/
+*.lcov
+*.clover
+
+# Project configuration files
+*.dotnet
+
+# Local NuGet packages
+*.nupkg
+*.snupkg
+*.nuspec
+*.dll
+*.exe
+*.pdb
