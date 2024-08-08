@@ -17,7 +17,6 @@ out/
 
 # Dotnet test results and coverage reports
 TestResults/
-coverage-report/
 *.coverage
 *.coveragexml
 *.cobertura.xml
