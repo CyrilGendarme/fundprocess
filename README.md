@@ -1,93 +1,79 @@
 # FundProcess
 
 
+## Why this README?
+At first, the task may seem simple, but I've tried to accomplish it in a way that showcases certain structures and principles, my ability to produce documentation and code analysis.
 
-## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Documentation through the solution
+The good amount of comments is always a hot topic.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+In general, I choose to focus on the Interfaces and the public (API) classes mostly. Some parts of the documentation may here seems unecessary.
 
-## Add your files
+For the test class, I have just mentionned which business logic class was tested.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
 
-```
-cd existing_repo
-git remote add origin https://gitlab.com/CyrilGendarme/fundprocess.git
-git branch -M main
-git push -uf origin main
-```
+## Testing
+**(The test coverage have been implemented with coverlet and reportgenerator frameworks)**
 
-## Integrate with your tools
+Obviously, we want to test the core business classes/methods.
 
-- [ ] [Set up project integrations](https://gitlab.com/CyrilGendarme/fundprocess/-/settings/integrations)
+Besides that, we don't want/need to test "everything" : some methods are basic uses of well-know and well-tested imported libraries which come with some sort of quality control.
 
-## Collaborate with your team
+Some elements of the architecture may still require testing. In our case, we are working with a Controller (PerformanceController in FundProcess.Api.Controllers) that we are going to test too.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+PerformanceController code is very simple and its test is like making the test of the PerformanceCalculator, which obviously is already done. Nevertheless, we don't know what the future of this class might hold. It is always good to already have a dedicated test class implemented.
 
-## Test and Deploy
+To match the 65% test coverage minimal criteria, I have added tests for some methods of the Startup and Program classes. I wouldn't have done it at first, but that was necessary to match the criteria.
 
-Use the built-in continuous integration in GitLab.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## High-level File Structure
+The project consists of three main components:
+- FundProcess.Performance: A class library that contains the core logic.
+- FundProcess.Api: A RESTful API that exposes the functionality.
+- FundProcess.Performance.Tests and FundProcess.Api.Tests : Unit test libraries backing the core logic and public API libraries.
 
-***
+### Why such a choice?
+The file structure is designed to follow a modular approach.
+- **Single Responsibility Principle / Separation of Concerns**: By separating the core logic (FundProcess.Performance) from the API layer (FundProcess.Api) and the testing layer (FundProcess.Performance.Tests), we ensure that each module has a single responsibility, enhancing maintainability and testability.
+- **Reusability**: The FundProcess.Performance library can be reused across different projects or applications without relying on the API or the specific test implementations.
+- **Scalability**: This structure allows the project to scale easily. For example, if more services or features need to be added in the future, they can be integrated without affecting the existing components.
 
-# Editing this README
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+## FundProcess.Performance
+This project encapsulates the core business logic for calculating performance
 
-## Suggestions for a good README
+### Design Patterns Implemented
+- **Interface Segregation Principle**: By defining a specific interface (IPerformanceCalculator), the implementation and usage of the service are streamlined, avoiding the imposition of methods that are not needed.
+- **Dependency Injection**: The PerformanceCalculator class is designed to be injected wherever needed.
+- **LINQ Usage**: LINQ is used within the PerformanceCalculator to filter the dataset, optimizing performance thanks to deferred execution.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-## Name
-Choose a self-explaining name for your project.
+## FundProcess.Performance.Tests
+This project contains unit tests for the FundProcess.Performance library. 
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Design Patterns Implemented
+- **Test-Driven Development (TDD)**: These tests could typically have been written based on specifications before the actual implementation.
+- **Behavior-Driven Development (BDD)**: The tests are named and organized in a way that describes the behavior of the PerformanceCalculator under different conditions.
+- **Arrange-Act-Assert (AAA)**: A separation is made between setup, action and finally verfification stages. The Mocking technique is used to isolate the component under test, ensuring that tests are not dependent on external factors
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## FundProcess.Api.Tests
+This project contains unit tests for the FundProcess.Api library. 
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Design Patterns Implemented
+Same as FundProcess.Performance.Tests
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## FundProcess.Api
+The API project exposes the performance calculation logic through a RESTful service. This layer serves as the interface between the core logic and external clients.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Design Patterns
+- **Dependency Injection**: Here used to inject the IPerformanceCalculator service into the API endpoint.
+- **Model Binding**: The API uses model binding to map JSON requests directly to the PerformanceRequest model.
+- **Controller-Action pattern**: Each action method corresponds to a specific HTTP request.
+- **Service Lifetime**: The Scoped lifetime for the service ensures that instances are efficiently managed within the scope of a single request. Scoped services are in general choosen in the scenarios involving data access.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Why Separate Program.cs and Startup.cs?
+Program.cs is the entry point of the application and is responsible for configuring and running the host.
+Startup.cs is used to configure services and the HTTP request pipeline.
