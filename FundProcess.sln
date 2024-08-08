@@ -7,6 +7,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FundProcess.Performance", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FundProcess.Performance.Tests", "FundProcess.Performance.Tests\FundProcess.Performance.Tests.csproj", "{15A2E268-B394-45D9-B2E5-860CA5EBF6C8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FundProcess.Api", "FundProcess.Api\FundProcess.Api.csproj", "{9FFA8493-E959-49DA-884C-29BD051B234E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FundProcess.Api.Tests", "FundProcess.Api.Tests\FundProcess.Api.Tests.csproj", "{A37C9A1E-6D51-4823-A0B8-F0B180616BFE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
