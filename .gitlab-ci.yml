@@ -23,7 +23,7 @@ build:
 test:
   stage: test
   variables:
-    CONFIGURATION: "Debug"
+    CONFIGURATION: "Release"
     COVERAGE_FLAG: "XPlat Code Coverage"
     REPORTGENERATOR_REPORTS: "FundProcess.Performance.Tests/TestResults/**/*.xml;FundProcess.Api.Tests/TestResults/**/*.xml"
     COVERAGE_REPORT_DIR: "coverage-report"
@@ -32,12 +32,8 @@ test:
     - dotnet tool install --global dotnet-reportgenerator-globaltool  # Install reportgenerator globally
     - export PATH="$PATH:/root/.dotnet/tools"  # Ensure the global tools path is available
   script:
-    - 'dotnet test
-            -c $CONFIGURATION
-            -r $CI_PROJECT_DIR/cobertura
-            --collect:"$COVERAGE_FLAG"
-            --test-adapter-path:.'
-    - reportgenerator -reports:$REPORTGENERATOR_REPORTS -targetdir:$COVERAGE_REPORT_DIR -reportTypes:TextSummary;
+    - dotnet test --configuration $CONFIGURATION --collect:"$COVERAGE_FLAG"
+    - reportgenerator -reports:$REPORTGENERATOR_REPORTS -targetdir:$COVERAGE_REPORT_DIR -reportTypes:TextSummary
     - reportgenerator -reports:$REPORTGENERATOR_REPORTS -targetdir:$COVERAGE_REPORT_DIR -reporttypes:Html
     - cat ./$COVERAGE_REPORT_DIR/Summary.txt
     - echo 'End Summary'
