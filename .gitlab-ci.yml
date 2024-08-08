@@ -1,0 +1,48 @@
+# Define the image that will be used for the jobs
+image: mcr.microsoft.com/dotnet/sdk:8.0.303
+
+# Define the stages of the pipeline
+stages:
+  - build
+  - test
+  - coverage
+
+# Build job
+build:
+  stage: build
+  script:
+    - dotnet restore
+    - dotnet build --configuration Release
+  artifacts:
+    paths:
+      - bin/
+      - obj/
+    expire_in: 1 week
+
+# Test job
+test:
+  stage: test
+  variables:
+    CONFIGURATION: "Debug"
+    COVERAGE_FLAG: "XPlat Code Coverage"
+    REPORTGENERATOR_REPORTS: "FundProcess.Performance.Tests/TestResults/**/coverage.cobertura.xml"
+    COVERAGE_REPORT_DIR: "coverage-report"
+  before_script:
+    - mkdir $COVERAGE_REPORT_DIR
+    - dotnet tool install --global dotnet-reportgenerator-globaltool  # Install reportgenerator globally
+    - export PATH="$PATH:/root/.dotnet/tools"  # Ensure the global tools path is available
+  script:
+    - 'dotnet test
+            -c $CONFIGURATION
+            -r $CI_PROJECT_DIR/cobertura
+            --collect:"$COVERAGE_FLAG"
+            --test-adapter-path:.'
+    - reportgenerator -reports:$REPORTGENERATOR_REPORTS -targetdir:$COVERAGE_REPORT_DIR -reportTypes:TextSummary;
+    - reportgenerator -reports:$REPORTGENERATOR_REPORTS -targetdir:$COVERAGE_REPORT_DIR -reporttypes:Html
+    - cat ./$COVERAGE_REPORT_DIR/Summary.txt
+    - echo 'End Summary'
+  artifacts:
+    paths:
+      - coverage-report/
+    expire_in: 1 week
+  coverage: /^\s*Line coverage:\s*\d+.\d+\%/
