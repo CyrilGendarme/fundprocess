@@ -10,7 +10,7 @@ The good amount of comments is always a hot topic.
 
 In general, I choose to focus on the Interfaces and the public (API) classes mostly. Some parts of the documentation may here seems unecessary.
 
-For the test class, I have just mentionned which business logic class was tested.
+For the test classes, I have just mentionned which business logic classes were tested.
 
 
 ## Testing
@@ -18,11 +18,11 @@ For the test class, I have just mentionned which business logic class was tested
 
 Obviously, we want to test the core business classes/methods.
 
-Besides that, we don't want/need to test "everything" : some methods are basic uses of well-know and well-tested imported libraries which come with some sort of quality control.
+Besides that, we don't want to test "everything" : some methods are basic uses of well-know and well-tested imported libraries which come with some sort of quality control.
 
-Some elements of the architecture may still require testing. In our case, we are working with a Controller (PerformanceController in FundProcess.Api.Controllers) that we are going to test too.
+Some elements of the architecture may still require testing. In our case, we are working with a Controller (PerformanceController in FundProcess.Api.Controllers) that we are also going to test.
 
-PerformanceController code is very simple and its test is like making the test of the PerformanceCalculator, which obviously is already done. Nevertheless, we don't know what the future of this class might hold. It is always good to already have a dedicated test class implemented.
+The PerformanceController class code is very simple and its test is like making the test of the PerformanceCalculator, which obviously is already done. Nevertheless, we don't know what the future of this class might hold. It is always good to already have a dedicated test class implemented.
 
 To match the 65% test coverage minimal criteria, I have added tests for some methods of the Startup and Program classes. I wouldn't have done it at first, but that was necessary to match the criteria.
 
