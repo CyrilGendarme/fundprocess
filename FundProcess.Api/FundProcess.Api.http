@@ -1,6 +1,17 @@
 @FundProcess.Api_HostAddress = http://localhost:5243
 
-GET {{FundProcess.Api_HostAddress}}/weatherforecast/
+### Calculate Performance
+POST {{FundProcess.Api_HostAddress}}/api/performance
+Content-Type: application/json
 Accept: application/json
+
+{
+  "dataset": [
+    { "Item1": "2024-08-01T00:00:00", "Item2": 100.0 },
+    { "Item1": "2024-08-02T00:00:00", "Item2": 150.0 }
+  ],
+  "fromDate": "2024-08-01T00:00:00",
+  "toDate": "2024-08-02T00:00:00"
+}
 
 ###
